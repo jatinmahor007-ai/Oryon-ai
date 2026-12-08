@@ -1,0 +1,358 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><style>
+:root { --blue: #123b8b; --blue2: #1c55bd; --gold: #d6a83e; --ink: #14213d; --muted: #64718a; --pale: #f3f7ff; --line: #e5eaf3; }
+
+* { box-sizing: border-box; margin: 0px; padding: 0px; }
+
+html { scroll-behavior: smooth; }
+
+body { font-family: Inter, Arial, sans-serif; color: var(--ink); line-height: 1.65; background: rgb(255, 255, 255); }
+
+a { text-decoration: none; color: inherit; }
+
+.container { width: min(1120px, 92%); margin: auto; }
+
+.topbar { background: rgb(11, 40, 99); color: rgb(232, 239, 255); font-size: 13px; padding: 8px 0px; }
+
+.topbar .container { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+header { position: sticky; top: 0px; z-index: 10; background: rgba(255, 255, 255, 0.93); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+
+nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+
+.brand { display: flex; align-items: center; gap: 11px; font-family: Poppins, sans-serif; font-weight: 800; color: var(--blue); font-size: 21px; letter-spacing: 0.3px; }
+
+.brand-mark { width: 42px; height: 42px; border-radius: 13px; background: linear-gradient(145deg,var(--blue),#2672e8); display: grid; place-items: center; color: white; font-size: 20px; box-shadow: rgba(18, 59, 139, 0.19) 0px 8px 18px; }
+
+.brand small { display: block; font: 600 9px Inter, sans-serif; letter-spacing: 1.6px; color: rgb(107, 120, 145); margin-top: -5px; }
+
+.navlinks { display: flex; align-items: center; gap: 24px; font-size: 13px; font-weight: 600; color: rgb(64, 80, 107); }
+
+.navlinks a:hover { color: var(--blue2); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 19px; border-radius: 9px; background: var(--blue); color: white; font-weight: 700; font-size: 14px; border: 1px solid var(--blue); transition: 0.2s; }
+
+.btn:hover { background: var(--blue2); transform: translateY(-2px); }
+
+.btn.outline { background: white; color: var(--blue); border-color: rgb(203, 215, 238); }
+
+.menu { display: none; background: none; border: 0px; font-size: 25px; color: var(--blue); }
+
+.hero { background: radial-gradient(circle at 85% 25%, rgb(220, 233, 255) 0px, transparent 32%), linear-gradient(120deg, rgb(248, 250, 255), rgb(237, 243, 255)); padding: 92px 0px 82px; overflow: hidden; }
+
+.hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; align-items: center; gap: 54px; }
+
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--blue); background: rgb(228, 237, 255); padding: 7px 12px; border-radius: 30px; font-size: 11px; font-weight: 800; letter-spacing: 1.1px; text-transform: uppercase; }
+
+h1, h2, h3 { font-family: Poppins, Inter, sans-serif; line-height: 1.2; }
+
+h1 { font-size: clamp(38px, 5.2vw, 62px); letter-spacing: -1.8px; margin: 20px 0px; }
+
+h1 span { color: var(--blue2); }
+
+.hero p { max-width: 570px; color: var(--muted); font-size: 16px; }
+
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+
+.trustline { margin-top: 25px; color: rgb(102, 116, 140); font-size: 12px; }
+
+.visual { position: relative; min-height: 390px; display: grid; place-items: center; }
+
+.orb { width: 300px; height: 300px; border-radius: 50%; background: linear-gradient(145deg, rgb(23, 70, 157), rgb(57, 130, 238)); box-shadow: rgba(22, 72, 155, 0.25) 0px 25px 65px; display: grid; place-items: center; color: white; text-align: center; position: relative; }
+
+.orb::before, .orb::after { content: ""; position: absolute; border: 1px solid rgb(110, 156, 233); border-radius: 50%; inset: -24px; }
+
+.orb::after { inset: -48px; border-color: rgb(181, 201, 238); }
+
+.orb-inner { font-family: Poppins, sans-serif; font-weight: 800; font-size: 36px; line-height: 1.15; }
+
+.orb-inner small { display: block; font: 600 11px Inter, sans-serif; letter-spacing: 2px; margin-top: 12px; color: rgb(217, 231, 255); }
+
+.float-card { position: absolute; background: white; border: 1px solid rgb(229, 235, 246); border-radius: 13px; padding: 13px 16px; box-shadow: rgba(24, 58, 114, 0.09) 0px 15px 35px; font-size: 12px; font-weight: 700; color: rgb(51, 67, 95); }
+
+.float-card b { display: block; color: var(--blue); font-size: 18px; }
+
+.fc1 { top: 34px; left: 0px; }
+
+.fc2 { right: -5px; bottom: 55px; }
+
+.fc3 { left: 10px; bottom: 30px; }
+
+section { padding: 82px 0px; }
+
+.section-head { text-align: center; max-width: 680px; margin: 0px auto 42px; }
+
+.section-head .eyebrow { margin-bottom: 13px; }
+
+h2 { font-size: clamp(28px, 3.4vw, 40px); margin-bottom: 13px; letter-spacing: -0.7px; }
+
+.section-head p, .muted { color: var(--muted); }
+
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+
+.service { border: 1px solid var(--line); border-radius: 15px; padding: 25px; background: white; transition: 0.2s; }
+
+.service:hover { transform: translateY(-5px); box-shadow: rgba(24, 58, 114, 0.063) 0px 16px 35px; border-color: rgb(198, 214, 242); }
+
+.service-icon { width: 48px; height: 48px; border-radius: 13px; background: rgb(234, 241, 255); color: var(--blue); display: grid; place-items: center; font-size: 22px; margin-bottom: 18px; }
+
+.service h3 { font-size: 17px; margin-bottom: 9px; }
+
+.service p { font-size: 13px; color: var(--muted); }
+
+.about { background: var(--pale); }
+
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 55px; align-items: center; }
+
+.about-panel { background: linear-gradient(145deg, rgb(18, 59, 139), rgb(38, 114, 223)); border-radius: 20px; padding: 38px; color: white; min-height: 310px; display: flex; flex-direction: column; justify-content: space-between; }
+
+.about-panel h3 { font-size: 27px; max-width: 330px; }
+
+.about-panel p { color: rgb(220, 232, 255); font-size: 14px; }
+
+.about-copy h2 { margin: 15px 0px; }
+
+.checks { list-style: none; margin-top: 20px; display: grid; gap: 12px; }
+
+.checks li { font-size: 14px; color: rgb(64, 80, 107); }
+
+.checks li::before { content: "✓"; color: rgb(27, 102, 202); font-weight: 900; margin-right: 10px; }
+
+.why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+
+.why { padding: 22px 17px; border: 1px solid var(--line); border-radius: 13px; }
+
+.why strong { display: block; font-family: Poppins, sans-serif; margin: 8px 0px; }
+
+.why p { font-size: 12px; color: var(--muted); }
+
+.process { background: rgb(248, 250, 255); }
+
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+
+.step { background: white; border: 1px solid var(--line); padding: 22px; border-radius: 14px; }
+
+.step span { font-size: 12px; font-weight: 800; color: var(--gold); letter-spacing: 1px; }
+
+.step h3 { font-size: 17px; margin: 9px 0px; }
+
+.step p { font-size: 12px; color: var(--muted); }
+
+.founder { display: flex; gap: 22px; align-items: center; max-width: 760px; margin: auto; background: rgb(255, 255, 255); border: 1px solid var(--line); padding: 25px; border-radius: 16px; }
+
+.avatar { width: 78px; height: 78px; flex: 0 0 78px; border-radius: 50%; background: rgb(231, 239, 255); color: var(--blue); display: grid; place-items: center; font: 800 25px Poppins; }
+
+.founder h3 { font-size: 20px; }
+
+.founder p { color: var(--muted); font-size: 13px; margin-top: 6px; }
+
+.contact { background: rgb(12, 44, 110); color: white; }
+
+.contact .section-head p { color: rgb(210, 222, 245); }
+
+.contact-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 35px; align-items: start; }
+
+.contact-info h3 { font-size: 23px; margin-bottom: 13px; }
+
+.contact-info p { color: rgb(210, 222, 245); font-size: 14px; margin-bottom: 20px; }
+
+.contact-item { padding: 13px 0px; border-bottom: 1px solid rgba(255, 255, 255, 0.15); font-size: 13px; color: rgb(228, 236, 255); }
+
+.contact-item b { display: block; color: white; margin-bottom: 3px; }
+
+form { background: white; color: var(--ink); padding: 27px; border-radius: 16px; display: grid; gap: 13px; }
+
+label { font-size: 12px; font-weight: 700; color: rgb(67, 81, 106); }
+
+input, select, textarea { width: 100%; margin-top: 5px; padding: 12px; border: 1px solid rgb(220, 227, 239); border-radius: 8px; font: 14px Inter; outline: none; }
+
+input:focus, select:focus, textarea:focus { border-color: rgb(71, 123, 209); box-shadow: rgba(71, 123, 209, 0.098) 0px 0px 0px 3px; }
+
+textarea { min-height: 100px; resize: vertical; }
+
+form .btn { width: 100%; cursor: pointer; }
+
+.form-note { font-size: 11px; color: rgb(113, 128, 154); }
+
+footer { background: rgb(7, 30, 76); color: rgb(197, 211, 238); padding: 24px 0px; font-size: 12px; }
+
+footer .container { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+
+@media (max-width: 850px) {
+  .navlinks { gap: 13px; }
+  .navlinks a:not(.btn) { display: none; }
+  .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+  .visual { min-height: 340px; }
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .why-grid, .steps { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 560px) {
+  .topbar .container { justify-content: center; }
+  .navlinks { display: none; position: absolute; top: 76px; left: 0px; right: 0px; background: white; padding: 18px 5%; border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; }
+  .navlinks.open { display: flex; }
+  .navlinks a:not(.btn) { display: block; padding: 7px; }
+  .menu { display: block; }
+  .hero { padding: 65px 0px 50px; }
+  .hero-grid { gap: 15px; }
+  .visual { min-height: 300px; }
+  .orb { width: 220px; height: 220px; }
+  .orb-inner { font-size: 29px; }
+  .fc1 { left: -2px; top: 10px; }
+  .fc2 { right: -2px; bottom: 30px; }
+  .fc3 { left: -2px; bottom: 0px; }
+  .cards, .why-grid, .steps { grid-template-columns: 1fr; }
+  section { padding: 62px 0px; }
+  .founder { align-items: flex-start; padding: 18px; }
+  .avatar { width: 58px; height: 58px; flex-basis: 58px; }
+  .about-panel { padding: 27px; min-height: 260px; }
+}
+</style>
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ORYON AI Digital Business Solutions helps businesses manage reports, employees, inventory, customer support and business documentation.">
+  <title>ORYON AI | Digital Business Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  
+</head>
+<body>
+  <div class="topbar"><div class="container"><span>Practical digital support for growing businesses</span><span>Serving India • Morena • Gwalior</span></div></div>
+  <header>
+    <div class="container">
+      <nav>
+        <a class="brand" href="#home"><span class="brand-mark">O</span><span>ORYON AI<small>DIGITAL BUSINESS SOLUTIONS</small></span></a>
+        <button class="menu" aria-label="Open menu">☰</button>
+        <div class="navlinks">
+          <a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#process">Our Process</a><a href="#contact" class="btn">Contact Us</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">✦ Smarter work starts here</span>
+          <h1>Make your business work <span>smarter.</span></h1>
+          <p>ORYON AI helps businesses organise daily operations with clear reports, reliable records, customer support and practical digital solutions.</p>
+          <div class="hero-actions"><a class="btn" href="#contact">Discuss Your Requirement →</a><a class="btn outline" href="#services">Explore Services</a></div>
+          <div class="trustline">Simple processes • Clear communication • Business-focused support</div>
+        </div>
+        <div class="visual" aria-label="ORYON AI business solutions illustration">
+          <div class="orb"><div class="orb-inner">ORYON<br>AI<small>BUSINESS SOLUTIONS</small></div></div>
+          <div class="float-card fc1"><b>01</b>Organised records</div>
+          <div class="float-card fc2"><b>02</b>Better visibility</div>
+          <div class="float-card fc3"><b>03</b>Time-saving workflows</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">What we do</span><h2>Services that keep business moving</h2><p>From everyday records to customer communication, get practical support for important business tasks.</p></div>
+        <div class="cards">
+          <article class="service"><div class="service-icon">▦</div><h3>Business Reporting</h3><p>Daily sales and expense reports, monthly summaries, Excel dashboards and organised business data.</p></article>
+          <article class="service"><div class="service-icon">♙</div><h3>Employee Management</h3><p>Attendance sheets, employee records, shift details and easy-to-understand workforce reports.</p></article>
+          <article class="service"><div class="service-icon">▤</div><h3>Inventory Management</h3><p>Stock records, purchase entries, sales updates and inventory tracking sheets.</p></article>
+          <article class="service"><div class="service-icon">✉</div><h3>Customer Support</h3><p>WhatsApp and email enquiry handling, order-status updates, feedback and complaint records.</p></article>
+          <article class="service"><div class="service-icon">▧</div><h3>Billing &amp; Documentation</h3><p>Sales invoices, purchase records, payment tracking, outstanding reports and PDF documentation.</p></article>
+          <article class="service"><div class="service-icon">✧</div><h3>AI &amp; Automation</h3><p>Explore suitable AI tools and simple workflow automation to reduce repetitive administrative work.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="container about-grid">
+        <div class="about-panel"><span class="eyebrow" style="background:#ffffff20;color:#fff">About ORYON AI</span><h3>Helping businesses bring clarity to everyday work.</h3><p>Useful digital support, built around real business needs.</p></div>
+        <div class="about-copy"><span class="eyebrow">Who we are</span><h2>Digital support made practical.</h2><p class="muted">ORYON AI Digital Business Solutions focuses on helping small businesses and growing teams manage routine work in a more organised way. Our aim is to make business information easier to maintain, understand and use.</p><ul class="checks"><li>Easy-to-maintain business records</li><li>Clear reporting and documentation</li><li>Responsive customer communication</li><li>Practical use of digital and AI tools</li></ul></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">Why work with us</span><h2>Focused on the details that matter</h2><p>Dependable support begins with understanding your process and keeping the work clear.</p></div>
+        <div class="why-grid">
+          <div class="why"><div class="service-icon">✓</div><strong>Accuracy</strong><p>Careful record keeping and organised information.</p></div>
+          <div class="why"><div class="service-icon">◎</div><strong>Clarity</strong><p>Reports and documents that are easy to follow.</p></div>
+          <div class="why"><div class="service-icon">↗</div><strong>Flexibility</strong><p>Support shaped around your business requirements.</p></div>
+          <div class="why"><div class="service-icon">◇</div><strong>Improvement</strong><p>Practical tools and better ways to manage routine tasks.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="process" id="process">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">How it works</span><h2>A simple process from start to finish</h2><p>We keep each step straightforward, so you know what happens next.</p></div>
+        <div class="steps">
+          <div class="step"><span>STEP 01</span><h3>Understand</h3><p>We discuss your business needs and the work you want support with.</p></div>
+          <div class="step"><span>STEP 02</span><h3>Plan</h3><p>We agree on the required records, format, process and deliverables.</p></div>
+          <div class="step"><span>STEP 03</span><h3>Deliver</h3><p>We complete the agreed work and share it in a clear format.</p></div>
+          <div class="step"><span>STEP 04</span><h3>Improve</h3><p>We review feedback and make practical improvements where needed.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="founder">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">Founder</span><h2>Meet the person behind ORYON AI</h2></div>
+        <div class="founder"><div class="avatar">JM</div><div><h3>Jatin Mahor</h3><p>Founder, ORYON AI Digital Business Solutions</p><p>Focused on practical digital services, organised business operations and making everyday work simpler through useful technology.</p></div></div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow" style="background:#ffffff20;color:#fff">Let's connect</span><h2>Tell us what your business needs.</h2><p>Share a few details and start a conversation with ORYON AI.</p></div>
+        <div class="contact-grid">
+          <div class="contact-info"><h3>Let’s discuss your requirement.</h3><p>We provide online support across India, with a local focus on Morena and Gwalior, Madhya Pradesh.</p><div class="contact-item"><b>Email</b>mahorjatin91@gmail.com</div><div class="contact-item"><b>Service Area</b>India-wide online • Morena • Gwalior</div><div class="contact-item"><b>Business</b>ORYON AI Digital Business Solutions</div></div>
+          <form id="enquiryForm">
+            <label>Your name<input id="name" required="" placeholder="Enter your name"></label>
+            <label>Email address<input id="email" type="email" required="" placeholder="you@example.com"></label>
+            <label>WhatsApp number<input id="phone" type="tel" required="" pattern="[0-9+ ]{10,15}" placeholder="10-digit mobile number"></label>
+            <label>Service required<select id="service" required=""><option value="">Choose a service</option><option>Business Reporting</option><option>Employee Management</option><option>Inventory Management</option><option>Customer Support</option><option>Billing &amp; Documentation</option><option>AI &amp; Automation</option><option>Other</option></select></label>
+            <label>Tell us about your requirement<textarea id="message" required="" placeholder="Briefly describe what you need..."></textarea></label>
+            <button class="btn" type="submit" id="submitBtn">Send Enquiry →</button>
+            <div id="formStatus" style="display:none;font-size:13px;padding:12px;border-radius:8px"></div>
+            <p class="form-note">Your enquiry is saved securely and you will receive a confirmation by email and WhatsApp.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="container"><span>© <span id="year">2026</span> ORYON AI Digital Business Solutions. All rights reserved.</span><span>Built for clearer, smarter business operations.</span></div></footer>
+  
+
+
+<script>
+document.querySelector('.menu').addEventListener('click',function(){document.querySelector('.navlinks').classList.toggle('open');});
+document.querySelectorAll('.navlinks a').forEach(function(a){a.addEventListener('click',function(){document.querySelector('.navlinks').classList.remove('open');});});
+document.getElementById('year').textContent=new Date().getFullYear();
+document.getElementById('enquiryForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var WEBHOOK_URL='https://hook.eu1.make.com/pftnddhyhf0ulb8p76oin0bv8jf8tilo';
+  var form=e.target, btn=document.getElementById('submitBtn'), st=document.getElementById('formStatus');
+  var g=function(id){return document.getElementById(id).value.trim();};
+  var data=new URLSearchParams();
+  data.append('name',g('name'));
+  data.append('email',g('email'));
+  data.append('phone',g('phone'));
+  data.append('service',g('service'));
+  data.append('message',g('message'));
+  data.append('submitted_at',new Date().toISOString());
+  btn.disabled=true; btn.textContent='Sending...';
+  st.style.display='none';
+  fetch(WEBHOOK_URL,{method:'POST',mode:'no-cors',body:data})
+    .then(function(){
+      st.style.display='block'; st.style.background='#e8f7ee'; st.style.color='#146c3a';
+      st.textContent='Thank you! Your enquiry has been sent. We will contact you soon.';
+      form.reset();
+    })
+    .catch(function(){
+      st.style.display='block'; st.style.background='#fdecec'; st.style.color='#b42318';
+      st.textContent='Sorry, something went wrong. Please try again or email mahorjatin91@gmail.com.';
+    })
+    .finally(function(){btn.disabled=false; btn.textContent='Send Enquiry \u2192';});
+});
+</script>
+</body></html>
