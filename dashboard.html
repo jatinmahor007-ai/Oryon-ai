@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample Sales Dashboard | ORYON AI</title>
+<style>
+:root{--bg:#eef3f4;--card:#fff;--ink:#142d35;--mute:#557079;--main:#0f766e;--warn:#b45309;--line:#d5e1e4;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1b20;--card:#16282f;--ink:#e8f1f3;--mute:#9db6be;--main:#2dd4bf;--warn:#fbbf24;--line:#29424b;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:800px;margin:auto;padding:20px 14px}
+h1{margin:0;font-size:1.5rem}
+h2{font-size:1.05rem;margin:0 0 12px}
+p{margin:4px 0 16px;color:var(--mute)}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+.totals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.totals div{color:var(--mute);font-size:.85rem}
+.totals b{display:block;font-size:1.2rem;color:var(--ink)}
+.row{display:grid;grid-template-columns:76px 1fr 70px;gap:8px;align-items:center;margin:8px 0;font-size:.9rem}
+.bar{height:14px;background:var(--main);border-radius:3px}
+.exp .bar{background:var(--warn)}
+.row span:last-child{text-align:right}
+a{color:var(--main)}
+</style>
+</head>
+<body>
+<main>
+<h1>Demo Family Wear: weekly sales</h1>
+<p>Sample data. Ye asli business ka data nahi hai.</p>
+<section class="totals">
+  <div>Total sale<b id="sale"></b></div>
+  <div>Total kharcha<b id="cost"></b></div>
+  <div>Profit<b id="profit"></b></div>
+</section>
+<section><h2>Roz ki sale</h2><div id="days"></div></section>
+<section><h2>Item-wise sale</h2><div id="items"></div></section>
+<section class="exp"><h2>Kharcha</h2><div id="exps"></div></section>
+<a href="index.html">Back to ORYON AI</a>
+</main>
+<script>
+// Yahan apna sample data badlo
+const items = ["Saree", "Shirt", "Jeans", "Kids wear"];
+const week = { // har din ki item-wise sale
+  Mon:[4200,2100,1800,900], Tue:[3600,2500,2200,1100],
+  Wed:[5100,1900,1600,1300], Thu:[2800,2300,2000,800],
+  Fri:[4700,3100,2600,1500], Sat:[6900,4200,3800,2400],
+  Sun:[7500,4600,4100,2900]
+};
+// Kharcha mein maal ki kharid bhi shamil hai
+const expenses = {"Maal kharid":52000,"Salary":9000,"Kiraya":4000,"Bijli":1500,"Anya":1200};
+
+const sum = a => a.reduce((x,y)=>x+y,0);
+const rs = n => "₹" + n.toLocaleString("en-IN");
+function chart(id, data){
+  const max = Math.max(...Object.values(data));
+  document.getElementById(id).innerHTML = Object.entries(data).map(([k,v]) =>
+    `<div class="row"><span>${k}</span><div class="bar" style="width:${v/max*100}%"></div><span>${rs(v)}</span></div>`
+  ).join("");
+}
+const days = Object.fromEntries(Object.entries(week).map(([d,a])=>[d,sum(a)]));
+const byItem = Object.fromEntries(items.map((n,i)=>[n,sum(Object.values(week).map(a=>a[i]))]));
+const sale = sum(Object.values(days)), cost = sum(Object.values(expenses));
+document.getElementById("sale").textContent = rs(sale);
+document.getElementById("cost").textContent = rs(cost);
+document.getElementById("profit").textContent = rs(sale - cost);
+chart("days", days);
+chart("items", byItem);
+chart("exps", expenses);
+</script>
+</body>
+</html>
